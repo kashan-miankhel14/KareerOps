@@ -46,7 +46,8 @@ Complete the local Decision Studio vertical slice, then add approved integration
 - made Docker-backed integration tests serial because SQL Server 2025 containers were unstable when multiple instances started concurrently on this host.
 - split the Decision Studio into independent dark and light themes, with the approved serif and sans typography preserved and a persistent in-product theme control.
 - added the Compose `app` profile, production environment template, and Version 1 deployment runbook for a repeatable API image launch.
-- added GitHub Actions CI for release build, unit/integration tests, Compose validation, and API image build, plus a manual EC2 private-preview deploy workflow that reads server access from GitHub Secrets.
+- added GitHub Actions CI for release build, unit/integration tests, Compose validation, and API image build, plus a manual EC2 private-preview deploy workflow that runs on a self-hosted EC2 runner.
+- documented the complete private AWS preview path: Ubuntu 24.04 EC2 launch, Docker, server-only environment values, the self-hosted GitHub Actions runner, deployment, verification, and cost control.
 
 ## Verification completed here
 

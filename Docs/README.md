@@ -44,7 +44,7 @@ This proves the domain and architecture before Gmail, GitHub, government portals
 - `04_Contracts/` — API and event contracts plus starter OpenAPI/AsyncAPI artifacts.
 - `05_Security/` — threat model, OAuth security, privacy, retention.
 - `06_Engineering/` — repository, coding rules, testing, resilience, observability, local dev.
-- `07_DevOps/` — CI/CD, IaC, Kubernetes, runbooks, incident response.
+- `07_DevOps/` — CI/CD, IaC, Kubernetes, runbooks, incident response. Start the private AWS preview with `07_DevOps/AWS_EC2_PRIVATE_PREVIEW.md`.
 - `08_ProductOps/` — action/approval engine, notifications, analytics.
 - `09_SaaS/` — migration, tenancy, billing, admin/support, compliance readiness.
 - `10_ADR/` — architecture decision records.

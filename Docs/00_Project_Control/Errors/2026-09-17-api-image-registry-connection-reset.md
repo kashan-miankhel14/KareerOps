@@ -1,7 +1,7 @@
 # API container image pull reset by Microsoft Container Registry
 
 **Date:** 2026-09-17  
-**Status:** Deferred  
+**Status:** Resolved
 **Area:** Version 1 container verification
 
 ## Observed evidence
@@ -12,13 +12,13 @@ Two attempts to run `docker compose --profile app build api` failed while Docker
 
 The failure occurred during the remote base-image layer transfer, before the repository Dockerfile copied or compiled application code. The retry selected a different Microsoft registry endpoint and failed in the same network transfer stage.
 
-## Current correction
+## Correction
 
-The Dockerfile, API Compose service, production environment template, and deployment runbook are complete. Retry the image build after the registry connection stabilizes; Docker will reuse layers that downloaded successfully.
+The Dockerfile, API Compose service, production environment template, and deployment runbook are complete. The same API image build later passed in GitHub Actions on a separate network, confirming that the repository image definition is valid. Docker will reuse layers that downloaded successfully if a local retry is needed.
 
-## Verification pending
+## Verification
 
-Run `docker compose --profile app build api`, then start the stack and verify `/health`, `/ready`, and `/app` as described in `Docs/07_DevOps/Version_1_Deployment.md`.
+GitHub Actions run `35212853849` completed the API image build successfully after the Release build, 24 unit tests, 2 Docker-backed integration tests, and Compose configuration validation.
 
 ## Prevention
 

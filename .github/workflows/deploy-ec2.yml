@@ -12,29 +12,18 @@ concurrency:
 
 jobs:
   deploy:
-    name: Upload and restart private preview
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    name: Build and restart private preview
+    runs-on: [self-hosted, Linux, X64, kareerops-preview]
+    timeout-minutes: 30
     environment: private-preview
     steps:
       - name: Checkout selected revision
         uses: actions/checkout@v5
 
-      - name: Configure SSH key
-        env:
-          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+      - name: Update the server application directory
         run: |
-          install -d -m 700 ~/.ssh
-          printf '%s' "$EC2_SSH_KEY" > ~/.ssh/kareerops-ec2.pem
-          chmod 600 ~/.ssh/kareerops-ec2.pem
-
-      - name: Trust the EC2 host key
-        env:
-          EC2_HOST: ${{ secrets.EC2_HOST }}
-        run: ssh-keyscan -H "$EC2_HOST" >> ~/.ssh/known_hosts
-
-      - name: Create deployment archive
-        run: |
+          set -euo pipefail
+          test -f ~/KareerOps/.env
           tar \
             --exclude=.git \
             --exclude=.env \
@@ -42,25 +31,11 @@ jobs:
             --exclude=bin \
             --exclude=obj \
             --exclude=TestResults \
-            -czf /tmp/kareerops-release.tar.gz .
+            -cf - . | tar -xf - -C ~/KareerOps
 
-      - name: Upload application source
-        env:
-          EC2_HOST: ${{ secrets.EC2_HOST }}
-          EC2_USER: ${{ secrets.EC2_USER }}
-        run: scp -i ~/.ssh/kareerops-ec2.pem /tmp/kareerops-release.tar.gz "$EC2_USER@$EC2_HOST:/tmp/kareerops-release.tar.gz"
-
-      - name: Deploy with the server-side environment file
-        env:
-          EC2_HOST: ${{ secrets.EC2_HOST }}
-          EC2_USER: ${{ secrets.EC2_USER }}
+      - name: Build, migrate, and start Version 1
         run: |
-          ssh -i ~/.ssh/kareerops-ec2.pem "$EC2_USER@$EC2_HOST" '
-            set -euo pipefail
-            mkdir -p ~/KareerOps
-            tar -xzf /tmp/kareerops-release.tar.gz -C ~/KareerOps
-            cd ~/KareerOps
-            test -f .env
-            docker compose --profile app up -d --build
-            curl --fail --retry 12 --retry-delay 5 http://localhost/ready
-          '
+          set -euo pipefail
+          cd ~/KareerOps
+          docker compose --profile app up -d --build
+          curl --fail --retry 12 --retry-delay 5 http://localhost/ready

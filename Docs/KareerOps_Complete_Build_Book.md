@@ -124,7 +124,8 @@ Complete the local Decision Studio vertical slice, then add approved integration
 - made Docker-backed integration tests serial because SQL Server 2025 containers were unstable when multiple instances started concurrently on this host.
 - split the Decision Studio into independent dark and light themes, with the approved serif and sans typography preserved and a persistent in-product theme control.
 - added the Compose `app` profile, production environment template, and Version 1 deployment runbook for a repeatable API image launch.
-- added GitHub Actions CI for release build, unit/integration tests, Compose validation, and API image build, plus a manual EC2 private-preview deploy workflow that reads server access from GitHub Secrets.
+- added GitHub Actions CI for release build, unit/integration tests, Compose validation, and API image build, plus a manual EC2 private-preview deploy workflow that runs on a self-hosted EC2 runner.
+- documented the complete private AWS preview path: Ubuntu 24.04 EC2 launch, Docker, server-only environment values, the self-hosted GitHub Actions runner, deployment, verification, and cost control.
 
 ## Verification completed here
 
@@ -2776,17 +2777,13 @@ Never use production OAuth tokens, mailbox credentials, or production datasets i
 ## Implemented GitHub Actions workflows
 
 - `.github/workflows/ci.yml` runs on pushes and pull requests to `main`. It restores the pinned .NET SDK/tooling, builds the Release solution, runs unit and Docker-backed integration tests, validates the Compose configuration, and builds the API image.
-- `.github/workflows/deploy-ec2.yml` is deliberately manual. It uploads the selected Git revision to the private EC2 preview through GitHub Secrets, preserves the server-side `.env`, starts the Compose `app` profile, applies migrations, and checks readiness.
+- `.github/workflows/deploy-ec2.yml` is deliberately manual. It runs on a self-hosted GitHub Actions runner installed on the private EC2 preview, preserves the server-side `.env`, starts the Compose `app` profile, applies migrations, and checks readiness.
 
-Configure these repository secrets before using the deploy workflow:
+Add a self-hosted runner with the labels `self-hosted`, `Linux`, `X64`, and `kareerops-preview` to the private EC2 instance before using the deploy workflow. The runner builds and launches the selected revision on that server, so the workflow needs no inbound SSH access from GitHub and no EC2 key in GitHub Secrets.
 
-| Secret | Value |
-|---|---|
-| `EC2_HOST` | EC2 public IPv4 address or later the domain hostname |
-| `EC2_USER` | `ubuntu` for an Ubuntu EC2 image |
-| `EC2_SSH_KEY` | Full contents of the private `.pem` key file |
+The EC2 server keeps its own ignored `.env`. Do not add SQL passwords, AWS keys, Cognito values, or `.pem` files to GitHub. The repository is private; keep it private while this runner is attached.
 
-The EC2 server keeps its own ignored `.env`. Do not add SQL passwords, AWS keys, Cognito values, or `.pem` files to GitHub.
+Use `07_DevOps/AWS_EC2_PRIVATE_PREVIEW.md` for the full first-time AWS setup.
 
 ## Pull request pipeline
 

@@ -44,5 +44,5 @@ This record is part of the engineering workflow. A fix is incomplete until its e
 | 2026-09-17 | Resolved | SQL Server container exited without a restart policy | [Record](2026-09-17-sqlserver-container-exited.md) |
 | 2026-09-17 | Resolved | Development authentication options could not be configured | [Record](2026-09-17-development-auth-options-init-only.md) |
 | 2026-09-17 | Resolved | SQL Server 2025 integration containers crashed during parallel test startup | [Record](2026-09-17-integration-sqlserver-parallel-startup.md) |
-| 2026-09-17 | Deferred | API container image pull reset by Microsoft Container Registry | [Record](2026-09-17-api-image-registry-connection-reset.md) |
+| 2026-09-17 | Resolved | API container image pull reset by Microsoft Container Registry | [Record](2026-09-17-api-image-registry-connection-reset.md) |
 | 2026-09-17 | Resolved | Initial Git commit had no author identity | [Record](2026-09-17-git-author-identity-missing.md) |

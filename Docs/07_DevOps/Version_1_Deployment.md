@@ -28,6 +28,8 @@ The local template enables the Development-only Kashan Saeed bootstrap. The prod
 
 Use an EC2 instance for the Docker API initially, terminate HTTPS at a managed load balancer or reverse proxy, and point the domain DNS record to that HTTPS endpoint. Store the production environment values in AWS Secrets Manager or Parameter Store, then inject them into the container at deploy time.
 
+For the current private, development-only EC2 preview, use [AWS_EC2_PRIVATE_PREVIEW.md](AWS_EC2_PRIVATE_PREVIEW.md). It intentionally keeps HTTP restricted to Kashan Saeed’s IP, uses the local development identity, and deploys through a self-hosted GitHub Actions runner. It is not the public HTTPS deployment shape described in this section.
+
 Use a SQL Server edition and hosting arrangement licensed for public production use. The local template selects SQL Server Developer Edition for development and internal testing. The production template selects SQL Server Express for a constrained early deployment, while Amazon RDS SQL Server Express is the preferred managed public-beta database. Keep SQL data on its named volume for local work and use managed backups before exposing a hosted environment.
 
 ## Deployment acceptance check
