@@ -1,0 +1,35 @@
+% KareerOps Jake's Resume derivative
+% Original author: Jake Gutierrez, https://github.com/jakegut/resume
+% Based on sb2nov/resume. Copyright (c) 2020 Jake Gutierrez. MIT License.
+% The complete MIT notice is included in LICENSE-JAKES-RESUME.md.
+% This derivative keeps the clean visual rhythm of Jake's Resume while using
+% a single-column source structure for predictable applicant-tracking parsing.
+
+\documentclass[letterpaper,11pt]{article}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\input{glyphtounicode}
+
+\pagestyle{empty}
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+\newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-2pt}}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\pdfgentounicode=1
+
+\begin{document}
+{{HEADER}}
+{{CONTENT}}
+\end{document}

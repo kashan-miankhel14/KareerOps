@@ -1,0 +1,70 @@
+services:
+  api:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: services/core-api/Dockerfile
+    image: kareerops-core-api:local
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ConnectionStrings__KareerOps: "Server=sqlserver,1433;Database=KareerOps;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
+      Authentication__Jwt__Authority: ${Authentication__Jwt__Authority:-}
+      Authentication__Jwt__Audience: ${Authentication__Jwt__Audience:-}
+      DevelopmentAuth__Enabled: ${DevelopmentAuth__Enabled:-false}
+      DevelopmentAuth__UserId: ${DevelopmentAuth__UserId:-4b33ea53-694d-4718-9a7e-5ef5c6e8067b}
+    ports:
+      - "${API_PORT:-8080}:8080"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      sqlserver:
+        condition: service_healthy
+
+  migrate:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: services/core-api/Dockerfile
+      target: migration
+    environment:
+      ConnectionStrings__KareerOps: "Server=sqlserver,1433;Database=KareerOps;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  sqlserver:
+    image: ${SQL_SERVER_IMAGE:-mcr.microsoft.com/mssql/server:2025-latest}
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: ${MSSQL_PID:-Developer}
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}
+    ports:
+      - "${SQL_SERVER_PORT:-1433}:1433"
+    volumes:
+      - kareerops-sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  resume-compiler:
+    profiles: ["worker"]
+    build:
+      context: .
+      dockerfile: services/resume-compiler/Dockerfile
+    environment:
+      ConnectionStrings__KareerOps: "Server=sqlserver,1433;Database=KareerOps;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
+      RESUME_ARTIFACT_ROOT: /var/lib/kareerops/artifacts
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    volumes:
+      - kareerops-resume-artifacts:/var/lib/kareerops/artifacts
+
+volumes:
+  kareerops-sqlserver-data:
+  kareerops-resume-artifacts:

@@ -1,0 +1,23 @@
+{
+  "project": "KareerOps",
+  "purpose": "Production-oriented tenant-first SaaS engineering documentation pack",
+  "file_count": 131,
+  "folders": [
+    ".",
+    "00_Project_Control",
+    "01_Product",
+    "02_Architecture",
+    "03_AI",
+    "04_Contracts",
+    "05_Security",
+    "06_Engineering",
+    "07_DevOps",
+    "08_ProductOps",
+    "09_SaaS",
+    "10_ADR",
+    "11_Planning",
+    "12_Diagrams",
+    "13_Templates",
+    "14_Starter_Contracts"
+  ]
+}

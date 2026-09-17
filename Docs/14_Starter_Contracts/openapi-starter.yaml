@@ -1,0 +1,325 @@
+openapi: 3.1.0
+info:
+  title: KareerOps API
+  version: 0.1.0
+  description: Tenant context is derived from the authenticated user's active workspace; clients cannot authorize by supplying a tenant id.
+servers:
+  - url: http://localhost:5000/api/v1
+paths:
+  /workspaces/current:
+    get:
+      summary: Get the authenticated user's active workspace and role
+      responses:
+        '200':
+          description: Active workspace
+  /profile/current:
+    get:
+      summary: Get candidate profile
+      responses:
+        '200':
+          description: Candidate profile
+        '404':
+          description: The active workspace has no profile for this user
+    put:
+      summary: Create or update candidate profile for the active workspace
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [displayName]
+              properties:
+                displayName:
+                  type: string
+                  maxLength: 200
+                headline:
+                  type: string
+                  maxLength: 500
+      responses:
+        '200':
+          description: Candidate profile saved
+  /evidence:
+    get:
+      summary: List the authenticated candidate's evidence in the active workspace
+      responses:
+        '200':
+          description: Evidence list
+    post:
+      summary: Create a proposed evidence record
+      responses:
+        '201':
+          description: Evidence created
+  /evidence/{id}/verify:
+    post:
+      summary: Mark an owned evidence record verified
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Evidence verified
+  /evidence/{id}/revoke:
+    post:
+      summary: Revoke an owned evidence record
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Evidence revoked
+  /claims:
+    get:
+      summary: List the authenticated candidate's claims in the active workspace
+      responses:
+        '200':
+          description: Claim list
+    post:
+      summary: Create a proposed claim linked to owned evidence
+      responses:
+        '201':
+          description: Claim created
+  /claims/{id}/verify:
+    post:
+      summary: Verify a claim that has verified supporting evidence
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Claim verified
+        '409':
+          description: No verified supporting evidence exists
+  /claims/{id}/revoke:
+    post:
+      summary: Revoke an owned claim and write a Truth Layer audit entry
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Claim revoked
+  /opportunities/import-text:
+    post:
+      summary: Import a manually supplied job description
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text:
+                  type: string
+      responses:
+        '202':
+          description: Import accepted
+  /opportunities/manual:
+    post:
+      summary: Create a manually supplied opportunity in the active workspace
+      responses:
+        '201':
+          description: Opportunity created
+  /opportunities/{id}:
+    put:
+      summary: Correct an owned manually supplied opportunity
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Opportunity saved
+  /opportunities/{id}/match:
+    post:
+      summary: Create an immediate explainable fit assessment from current verified skill evidence
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '201':
+          description: Persisted fit assessment with scoring version and explanations
+        '403':
+          description: The selected workspace is not active for the caller
+  /opportunities/{id}/assessments:
+    get:
+      summary: List explainable fit assessments for an owned opportunity
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Assessment history
+  /actions:
+    get:
+      summary: Get prioritized action items
+      responses:
+        '200':
+          description: Action feed
+  /actions/{id}/complete:
+    post:
+      summary: Complete an owned action item
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Action completed or already completed
+        '409':
+          description: Action is dismissed or expired
+  /resumes/variants:
+    get:
+      summary: List owned Jake-derived resume variants
+      responses:
+        '200':
+          description: Resume variants
+    post:
+      summary: Create a resume variant using jakes-ats-v1
+      responses:
+        '201':
+          description: Resume variant created
+  /resumes/variants/{id}/generate:
+    post:
+      summary: Generate an immutable LaTeX resume source and evidence manifest
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '201':
+          description: Generated version with Jake-derived LaTeX, ATS text projection, and evidence links
+        '409':
+          description: Profile or verified evidence is missing
+  /resumes/versions/{id}/manifest:
+    get:
+      summary: Get an owned resume version and its evidence manifest
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Resume manifest
+  /approvals/{id}/approve:
+    post:
+      summary: Approve a pending action
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Approved
+        '409':
+          description: Approval is expired, decided, or changed concurrently
+  /approvals/{id}/reject:
+    post:
+      summary: Reject a pending owned approval
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Rejected
+  /opportunities/{id}/prepare-application:
+    post:
+      summary: Prepare an application from an owned resume version and request candidate approval
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '201':
+          description: Awaiting-approval application and approval request created
+        '409':
+          description: An active application already exists for the opportunity
+  /applications:
+    get:
+      summary: List owned applications
+      responses:
+        '200':
+          description: Application list
+  /applications/{id}:
+    get:
+      summary: Get an owned application and immutable state history
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Application detail
+  /applications/{id}/transition:
+    post:
+      summary: Record a candidate-owned application state transition
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Application state updated
+        '409':
+          description: Invalid transition or a current approval is required
+  /notifications:
+    get:
+      summary: List the authenticated owner's tenant-scoped notification requests
+      parameters:
+        - in: query
+          name: unreadOnly
+          required: false
+          schema: { type: boolean, default: false }
+      responses:
+        '200':
+          description: Notification feed
+  /notifications/unread-count:
+    get:
+      summary: Count unread tenant-scoped notifications
+      responses:
+        '200':
+          description: Unread notification count
+  /notifications/{id}/read:
+    post:
+      summary: Mark an owned notification as read
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Notification marked read or already read
+        '404':
+          description: Notification is not visible in the active workspace
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []

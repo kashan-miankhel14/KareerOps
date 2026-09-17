@@ -1,0 +1,37 @@
+flowchart TB
+    U[Candidate / Advisor] --> W[Next.js Web]
+    W --> G[API Gateway / BFF]
+
+    G --> T[Tenant and Membership Policy]
+
+    G --> P[Profile & Evidence Service]
+    G --> O[Opportunity Service]
+    G --> A[Application & Workflow Service]
+    G --> C[Communication Service]
+
+    X[Connector/Crawler Service] --> MQ[(RabbitMQ)]
+    MQ --> O
+    MQ --> I[Intelligence Service]
+    MQ --> A
+    MQ --> C
+
+    P --> DB[(SQL Server 2025 + vector)]
+    O --> DB
+    A --> DB
+    C --> DB
+    I --> DB
+
+    I --> LLM[Model Gateway / LLM Providers]
+    P --> R[Resume Service / LaTeX Worker]
+    R --> OBJ[(S3 / MinIO)]
+
+    C --> GM[Gmail]
+    GH[GitHub] --> MQ
+
+    REDIS[(Redis)] --> O
+    REDIS --> I
+
+    T --> DB
+    ULG[Usage and Entitlements] --> DB
+
+    OTEL[OpenTelemetry] --> OBS[Prometheus / Grafana / Loki]

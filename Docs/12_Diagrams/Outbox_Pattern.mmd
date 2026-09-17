@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant API as Application Service
+    participant DB as SQL Server 2025
+    participant PUB as Outbox Publisher
+    participant MQ as RabbitMQ
+    participant CON as Consumer
+
+    API->>DB: Begin transaction
+    API->>DB: Update application state
+    API->>DB: Insert tenant-scoped outbox event
+    API->>DB: Commit
+    PUB->>DB: Read unsent outbox events
+    PUB->>MQ: Publish event
+    MQ->>CON: Deliver event (at least once)
+    CON->>DB: Check inbox (consumer,event id)
+    CON->>DB: Process + record event id
+    CON-->>DB: Retry with bounded backoff or dead-letter

@@ -1,0 +1,9 @@
+flowchart TB
+    SRC[Evidence Sources] --> E[Tenant-Scoped Evidence]
+    E --> V[Verification]
+    V --> C[Normalized Claims]
+    C --> CP[Claim Policy Evaluator]
+    CP -->|Allowed Claims| RA[Resume / Outreach Agent]
+    RA --> GC[Generated Claim]
+    GC --> GM[Generation Manifest]
+    GM --> ART[Resume / Email Artifact]

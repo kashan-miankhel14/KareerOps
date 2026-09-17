@@ -1,0 +1,12 @@
+flowchart LR
+    D[Opportunity Discovered] --> Q[Qualify]
+    Q --> M[Match Assessment]
+    M --> ACT[Action Item]
+    ACT --> PREP[Prepare Application]
+    PREP --> APPR[Approval Request]
+    APPR -->|Candidate Approved| SEND[Submit / Send]
+    APPR -->|Rejected| STOP[Stop]
+    SEND --> MON[Monitor]
+    MON --> RESP[Recruiter Response]
+    RESP --> STAGE[Application Stage Change]
+    STAGE --> NEXT[New Action Item]

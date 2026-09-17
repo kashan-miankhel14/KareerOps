@@ -1,0 +1,8 @@
+.env
+.git
+.gitignore
+**/bin/
+**/obj/
+**/.vs/
+**/.idea/
+Docs/00_Project_Control/Errors/

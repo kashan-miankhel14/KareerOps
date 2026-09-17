@@ -1,0 +1,24 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+TestResults/
+coverage/
+.next/
+node_modules/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+appsettings.Development.local.json
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+*.user
+*.suo
+
+# Local database and artifacts
+.data/
+artifacts/

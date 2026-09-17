@@ -1,0 +1,106 @@
+asyncapi: 3.0.0
+info:
+  title: KareerOps Events
+  version: 0.1.0
+channels:
+  opportunityMatched:
+    address: kareerops.opportunity.matched.v1
+    messages:
+      OpportunityMatched:
+        $ref: '#/components/messages/OpportunityMatched'
+  applicationSubmitted:
+    address: kareerops.application.submitted.v1
+    messages:
+      ApplicationSubmitted:
+        $ref: '#/components/messages/ApplicationSubmitted'
+  applicationApprovalRequested:
+    address: kareerops.application.approval-requested.v1
+    messages:
+      ApplicationApprovalRequested:
+        $ref: '#/components/messages/ApplicationApprovalRequested'
+  resumeCompilationRequested:
+    address: kareerops.resume.compilation-requested.v1
+    messages:
+      ResumeCompilationRequested:
+        $ref: '#/components/messages/ResumeCompilationRequested'
+components:
+  messages:
+    OpportunityMatched:
+      payload:
+        type: object
+        required: [eventId, eventType, eventVersion, occurredAt, producer, correlationId, tenantId, ownerUserId, payload]
+        properties:
+          eventId: { type: string, format: uuid }
+          eventType: { const: kareerops.opportunity.matched.v1 }
+          eventVersion: { type: integer, const: 1 }
+          occurredAt: { type: string, format: date-time }
+          producer: { type: string }
+          correlationId: { type: string, format: uuid }
+          tenantId: { type: string, format: uuid }
+          ownerUserId: { type: string, format: uuid }
+          payload:
+            type: object
+            required: [opportunityId, matchAssessmentId]
+            properties:
+              opportunityId: { type: string, format: uuid }
+              matchAssessmentId: { type: string, format: uuid }
+    ApplicationSubmitted:
+      payload:
+        type: object
+        required: [eventId, eventType, eventVersion, occurredAt, producer, correlationId, tenantId, ownerUserId, payload]
+        properties:
+          eventId: { type: string, format: uuid }
+          eventType: { const: kareerops.application.submitted.v1 }
+          eventVersion: { type: integer, const: 1 }
+          occurredAt: { type: string, format: date-time }
+          producer: { type: string }
+          correlationId: { type: string, format: uuid }
+          tenantId: { type: string, format: uuid }
+          ownerUserId: { type: string, format: uuid }
+          payload:
+            type: object
+            required: [applicationId, opportunityId]
+            properties:
+              applicationId: { type: string, format: uuid }
+              opportunityId: { type: string, format: uuid }
+    ApplicationApprovalRequested:
+      payload:
+        type: object
+        required: [eventId, eventType, eventVersion, occurredAt, producer, correlationId, tenantId, ownerUserId, payload]
+        properties:
+          eventId: { type: string, format: uuid }
+          eventType: { const: kareerops.application.approval-requested.v1 }
+          eventVersion: { type: integer, const: 1 }
+          occurredAt: { type: string, format: date-time }
+          producer: { type: string }
+          correlationId: { type: string, format: uuid }
+          tenantId: { type: string, format: uuid }
+          ownerUserId: { type: string, format: uuid }
+          payload:
+            type: object
+            required: [applicationId, opportunityId, resumeVersionId, approvalRequestId]
+            properties:
+              applicationId: { type: string, format: uuid }
+              opportunityId: { type: string, format: uuid }
+              resumeVersionId: { type: string, format: uuid }
+              approvalRequestId: { type: string, format: uuid }
+    ResumeCompilationRequested:
+      payload:
+        type: object
+        required: [eventId, eventType, eventVersion, occurredAt, producer, correlationId, tenantId, ownerUserId, payload]
+        properties:
+          eventId: { type: string, format: uuid }
+          eventType: { const: kareerops.resume.compilation-requested.v1 }
+          eventVersion: { type: integer, const: 1 }
+          occurredAt: { type: string, format: date-time }
+          producer: { type: string }
+          correlationId: { type: string, format: uuid }
+          tenantId: { type: string, format: uuid }
+          ownerUserId: { type: string, format: uuid }
+          payload:
+            type: object
+            required: [resumeVersionId, compilationJobId, templateId]
+            properties:
+              resumeVersionId: { type: string, format: uuid }
+              compilationJobId: { type: string, format: uuid }
+              templateId: { type: string }

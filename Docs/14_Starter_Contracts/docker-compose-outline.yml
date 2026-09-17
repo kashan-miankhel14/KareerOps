@@ -1,0 +1,44 @@
+services:
+  # Development-only defaults. Override all credentials through .env; never reuse them outside local development.
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set this in .env}
+    ports: ["1433:1433"]
+    volumes:
+      - kareerops-sqlserver-data:/var/opt/mssql
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    ports: ["5672:5672", "15672:15672"]
+
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+
+  minio:
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: kareerops
+      MINIO_ROOT_PASSWORD: local-dev-change-me
+    ports: ["9000:9000", "9001:9001"]
+
+  resume-compiler:
+    profiles: ["worker"]
+    build:
+      context: ../..
+      dockerfile: services/resume-compiler/Dockerfile
+    environment:
+      ConnectionStrings__KareerOps: "Server=sqlserver,1433;Database=KareerOps;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
+      RESUME_ARTIFACT_ROOT: /var/lib/kareerops/artifacts
+    depends_on:
+      - sqlserver
+    volumes:
+      - kareerops-resume-artifacts:/var/lib/kareerops/artifacts
+
+volumes:
+  kareerops-sqlserver-data:
+  kareerops-resume-artifacts:

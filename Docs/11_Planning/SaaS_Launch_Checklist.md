@@ -1,0 +1,21 @@
+# SaaS Public-Beta Launch Checklist
+
+- [ ] Tenant workspace model implemented and reviewed.
+- [ ] Tenant isolation automated tests.
+- [ ] Account onboarding/offboarding.
+- [ ] Subscription/usage entitlements.
+- [ ] Provider quotas and rate limits.
+- [ ] Abuse/spam protections.
+- [ ] Billing provider integration.
+- [ ] Privacy policy and Terms.
+- [ ] Data export/deletion workflow.
+- [ ] Production incident response process.
+- [ ] Backup + restore drill.
+- [ ] Security review of OAuth scopes and webhooks.
+- [ ] Email deliverability strategy.
+- [ ] Support/admin tooling.
+- [ ] Cost-per-user dashboard.
+- [ ] Limited beta with feature flags.
+- [ ] Source/connector policy register reviewed; no unauthorized third-party automation enabled.
+- [ ] AI provider data handling and customer-content controls documented.
+- [ ] Workspace role and candidate approval controls tested.

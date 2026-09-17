@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build, test, and validate container configuration
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+      MSSQL_SA_PASSWORD: KareerOpsCiOnlyPassword2026!
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Restore repository tools
+        run: dotnet tool restore
+
+      - name: Restore solution
+        run: dotnet restore KareerOps.sln
+
+      - name: Build release solution
+        run: dotnet build KareerOps.sln --configuration Release --no-restore
+
+      - name: Run unit tests
+        run: dotnet test tests/unit/KareerOps.CoreApi.Tests/KareerOps.CoreApi.Tests.csproj --configuration Release --no-build
+
+      - name: Run Docker-backed integration tests
+        run: dotnet test tests/integration/KareerOps.CoreApi.IntegrationTests/KareerOps.CoreApi.IntegrationTests.csproj --configuration Release --no-build
+
+      - name: Validate Compose deployment configuration
+        run: docker compose --profile app config --quiet
+
+      - name: Build API deployment image
+        run: docker build --tag kareerops-core-api:ci --file services/core-api/Dockerfile .
