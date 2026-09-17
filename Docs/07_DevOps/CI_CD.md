@@ -11,6 +11,8 @@ The EC2 server keeps its own ignored `.env`. Do not add SQL passwords, AWS keys,
 
 Use [AWS_EC2_PRIVATE_PREVIEW.md](AWS_EC2_PRIVATE_PREVIEW.md) for the full first-time AWS setup.
 
+Record each actual CI or deployment failure in [DEPLOYMENT_ERROR_LOG.md](../00_Project_Control/Errors/DEPLOYMENT_ERROR_LOG.md) and create the linked dated error record before calling the correction complete.
+
 ## Pull request pipeline
 
 - formatting/lint;

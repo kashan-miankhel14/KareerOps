@@ -13,6 +13,8 @@ This folder is the project’s error-learning record. Add an entry whenever a co
 
 This record is part of the engineering workflow. A fix is incomplete until its error entry identifies how the issue will be prevented or detected earlier next time.
 
+For AWS deployment work, use [DEPLOYMENT_ERROR_LOG.md](DEPLOYMENT_ERROR_LOG.md) to track each deployment stage and [Deployment_Troubleshooting.md](../../07_DevOps/Deployment_Troubleshooting.md) for first-response commands. The individual error record remains mandatory for every actual failure.
+
 ## Index
 
 | Date | Status | Error | Record |

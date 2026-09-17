@@ -1,0 +1,32 @@
+# Deployment Error Log
+
+This is the operational companion to the individual error records in this folder. It covers the AWS private-preview deployment from EC2 instance creation through GitHub Actions deployment.
+
+## Rule for every deployment error
+
+When any AWS, Docker, SQL Server, GitHub Actions, migration, readiness, DNS, or browser-access step fails:
+
+1. create `YYYY-MM-DD-short-description.md` in this folder from [ERROR_TEMPLATE.md](ERROR_TEMPLATE.md);
+2. add the record to the [error index](README.md);
+3. add one summary row below with the error record link;
+4. include the redacted command output, cause, correction, exact verification command, and prevention work;
+5. mark the incident resolved only after the verification passes.
+
+Passwords, runner registration tokens, `.pem` contents, AWS account identifiers, public IP addresses, and personal email addresses must be redacted from every record.
+
+## Deployment activity
+
+| Date | Stage | Result | Error record | Notes |
+|---|---|---|---|---|
+| 2026-09-17 | Workflow design | Prevented | — | Replaced a GitHub-hosted SSH/SCP deployment approach with a self-hosted EC2 runner before any EC2 deployment. This preserves an IP-restricted SSH rule and keeps the EC2 key out of GitHub. |
+| 2026-09-17 | GitHub CI | Passed | — | Run `35216825622` passed Release build, 24 unit tests, 2 Docker-backed integration tests, Compose validation, and API image build. |
+| Pending | EC2 launch | Not started | — | Record the instance launch result here when Kashan creates the instance. |
+| Pending | Docker installation | Not started | — | Record a failure here only if the documented Docker commands fail. |
+| Pending | Runner registration | Not started | — | Record the GitHub runner status and any configuration failure. |
+| Pending | First private deployment | Not started | — | Record the deployment run URL, migration result, health result, and browser result. |
+
+## Where to diagnose first
+
+- Instance, security group, SSH, runner, Docker, Compose, SQL Server, migration, readiness, and browser symptoms: [Deployment_Troubleshooting.md](../../07_DevOps/Deployment_Troubleshooting.md)
+- Exact first-time EC2 commands: [AWS_EC2_PRIVATE_PREVIEW.md](../../07_DevOps/AWS_EC2_PRIVATE_PREVIEW.md)
+- CI/CD contract: [CI_CD.md](../../07_DevOps/CI_CD.md)

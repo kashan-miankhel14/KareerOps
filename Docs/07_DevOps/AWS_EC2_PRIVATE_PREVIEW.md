@@ -246,6 +246,8 @@ http://PUBLIC_IPV4/app
 
 Replace `PUBLIC_IPV4` with the instance’s address. If it does not load, first confirm that the browser is on the same public IP that the HTTP security-group rule allows. Home internet IP addresses can change; update both SSH and HTTP rules to **My IP** in EC2 when that happens.
 
+If any step fails, record it immediately in [DEPLOYMENT_ERROR_LOG.md](../00_Project_Control/Errors/DEPLOYMENT_ERROR_LOG.md) and use [Deployment_Troubleshooting.md](Deployment_Troubleshooting.md). Every actual deployment failure requires its own dated error record before its fix is considered complete.
+
 ## 8. Daily commands
 
 SSH into EC2 first, then use these commands:

@@ -126,6 +126,7 @@ Complete the local Decision Studio vertical slice, then add approved integration
 - added the Compose `app` profile, production environment template, and Version 1 deployment runbook for a repeatable API image launch.
 - added GitHub Actions CI for release build, unit/integration tests, Compose validation, and API image build, plus a manual EC2 private-preview deploy workflow that runs on a self-hosted EC2 runner.
 - documented the complete private AWS preview path: Ubuntu 24.04 EC2 launch, Docker, server-only environment values, the self-hosted GitHub Actions runner, deployment, verification, and cost control.
+- added a deployment error log and first-response troubleshooting runbook; every actual AWS, CI, Docker, SQL, migration, readiness, and browser-access failure now requires a dated record in `Errors/` before closure.
 
 ## Verification completed here
 
@@ -2784,6 +2785,8 @@ Add a self-hosted runner with the labels `self-hosted`, `Linux`, `X64`, and `kar
 The EC2 server keeps its own ignored `.env`. Do not add SQL passwords, AWS keys, Cognito values, or `.pem` files to GitHub. The repository is private; keep it private while this runner is attached.
 
 Use `07_DevOps/AWS_EC2_PRIVATE_PREVIEW.md` for the full first-time AWS setup.
+
+Record each actual CI or deployment failure in `00_Project_Control/Errors/DEPLOYMENT_ERROR_LOG.md` and create the linked dated error record before calling the correction complete.
 
 ## Pull request pipeline
 

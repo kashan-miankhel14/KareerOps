@@ -48,6 +48,7 @@ Complete the local Decision Studio vertical slice, then add approved integration
 - added the Compose `app` profile, production environment template, and Version 1 deployment runbook for a repeatable API image launch.
 - added GitHub Actions CI for release build, unit/integration tests, Compose validation, and API image build, plus a manual EC2 private-preview deploy workflow that runs on a self-hosted EC2 runner.
 - documented the complete private AWS preview path: Ubuntu 24.04 EC2 launch, Docker, server-only environment values, the self-hosted GitHub Actions runner, deployment, verification, and cost control.
+- added a deployment error log and first-response troubleshooting runbook; every actual AWS, CI, Docker, SQL, migration, readiness, and browser-access failure now requires a dated record in `Errors/` before closure.
 
 ## Verification completed here
 
