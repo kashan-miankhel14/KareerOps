@@ -18,4 +18,5 @@ WORKDIR /app
 ENV ASPNETCORE_URLS=http://+:8080
 EXPOSE 8080
 COPY --from=build /app/publish .
+COPY --from=build /src/services/core-api/Resumes/Templates/ ./Resumes/Templates/
 ENTRYPOINT ["dotnet", "KareerOps.CoreApi.dll"]

@@ -24,6 +24,7 @@ Passwords, runner registration tokens, `.pem` contents, AWS account identifiers,
 | 2026-09-17 | First private deployment | Investigating | [Record](2026-09-17-api-readiness-first-connection-reset.md) | Run `35221054871` built images, started SQL Server and API, and completed migrations, then its first readiness connection reset. The workflow now polls readiness explicitly. |
 | 2026-09-17 | Replacement private deployment | Investigating | [Record](2026-09-17-api-image-missing-resume-template.md) | Run `35221393478` proved the readiness loop worked: it surfaced an API crash caused by the missing published resume template. |
 | 2026-09-17 | Corrected-image CI | Investigating | [Record](2026-09-17-github-ci-sqlserver-startup-flake.md) | Run `35221800330` failed while Testcontainers started its second serial SQL Server container on GitHub. CI now retries the required integration suite with diagnostics. |
+| 2026-09-17 | Corrected-image CI | Investigating | [Record](2026-09-17-ci-image-asset-check-entrypoint.md) | Run `35222365947` passed all earlier checks and failed because the new image-file assertion used `test` as a Docker entrypoint. The check now uses `/bin/sh`. |
 | Pending | EC2 launch | Not started | — | Record the instance launch result here when Kashan creates the instance. |
 | Pending | Docker installation | Not started | — | Record a failure here only if the documented Docker commands fail. |
 | Pending | Runner registration | Not started | — | Record the GitHub runner status and any configuration failure. |

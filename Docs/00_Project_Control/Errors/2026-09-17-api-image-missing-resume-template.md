@@ -14,11 +14,11 @@ GitHub Actions run `35221393478` showed `System.IO.DirectoryNotFoundException` f
 
 ## Root cause
 
-The project file copied `Resumes/Templates/**` to the normal build output, but did not mark it for publish output. The Docker runtime image copies `/app/publish`, so the Jake ATS template was absent from the image.
+The project file copied `Resumes/Templates/**` to the normal build output, but did not originally mark it for publish output. Adding publish metadata made the template available in a local published directory, but the Docker runtime image still omitted it when copying `/app/publish`. The final image therefore needs an explicit template copy from the Docker build stage.
 
 ## Correction
 
-Added `CopyToPublishDirectory="PreserveNewest"` to the resume-template content item. Added a CI runtime-image asset check that fails if `/app/Resumes/Templates/jakes-ats-v1.tex` is absent after the Docker build.
+Added `CopyToPublishDirectory="PreserveNewest"` to the resume-template content item and explicitly copy the entire template directory from the Docker build stage into `/app/Resumes/Templates/`. Added a CI runtime-image asset check that fails if `/app/Resumes/Templates/jakes-ats-v1.tex` is absent after the Docker build.
 
 ## Verification
 

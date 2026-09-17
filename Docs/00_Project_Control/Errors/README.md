@@ -52,3 +52,4 @@ For AWS deployment work, use [DEPLOYMENT_ERROR_LOG.md](DEPLOYMENT_ERROR_LOG.md) 
 | 2026-09-17 | Investigating | API readiness check reset its first connection on EC2 | [Record](2026-09-17-api-readiness-first-connection-reset.md) |
 | 2026-09-17 | Investigating | API deployment image omitted the Jake ATS resume template | [Record](2026-09-17-api-image-missing-resume-template.md) |
 | 2026-09-17 | Investigating | GitHub CI SQL Server integration container startup flake | [Record](2026-09-17-github-ci-sqlserver-startup-flake.md) |
+| 2026-09-17 | Investigating | CI image asset check used a shell builtin as an entrypoint | [Record](2026-09-17-ci-image-asset-check-entrypoint.md) |
