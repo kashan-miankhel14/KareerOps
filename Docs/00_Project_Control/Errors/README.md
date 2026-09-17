@@ -48,3 +48,4 @@ For AWS deployment work, use [DEPLOYMENT_ERROR_LOG.md](DEPLOYMENT_ERROR_LOG.md) 
 | 2026-09-17 | Resolved | SQL Server 2025 integration containers crashed during parallel test startup | [Record](2026-09-17-integration-sqlserver-parallel-startup.md) |
 | 2026-09-17 | Resolved | API container image pull reset by Microsoft Container Registry | [Record](2026-09-17-api-image-registry-connection-reset.md) |
 | 2026-09-17 | Resolved | Initial Git commit had no author identity | [Record](2026-09-17-git-author-identity-missing.md) |
+| 2026-09-17 | Resolved | EC2 deployment runner label did not match the workflow | [Record](2026-09-17-ec2-runner-label-mismatch.md) |

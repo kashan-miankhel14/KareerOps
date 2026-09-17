@@ -5,7 +5,7 @@
 - `.github/workflows/ci.yml` runs on pushes and pull requests to `main`. It restores the pinned .NET SDK/tooling, builds the Release solution, runs unit and Docker-backed integration tests, validates the Compose configuration, and builds the API image.
 - `.github/workflows/deploy-ec2.yml` is deliberately manual. It runs on a self-hosted GitHub Actions runner installed on the private EC2 preview, preserves the server-side `.env`, starts the Compose `app` profile, applies migrations, and checks readiness.
 
-Add a self-hosted runner with the labels `self-hosted`, `Linux`, `X64`, and `kareerops-preview` to the private EC2 instance before using the deploy workflow. The runner builds and launches the selected revision on that server, so the workflow needs no inbound SSH access from GitHub and no EC2 key in GitHub Secrets.
+Add a self-hosted runner with GitHub’s default `self-hosted`, `Linux`, and `X64` labels to the private EC2 instance before using the deploy workflow. The runner builds and launches the selected revision on that server, so the workflow needs no inbound SSH access from GitHub and no EC2 key in GitHub Secrets.
 
 The EC2 server keeps its own ignored `.env`. Do not add SQL passwords, AWS keys, Cognito values, or `.pem` files to GitHub. The repository is private; keep it private while this runner is attached.
 

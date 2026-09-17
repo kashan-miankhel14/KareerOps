@@ -13,7 +13,7 @@ concurrency:
 jobs:
   deploy:
     name: Build and restart private preview
-    runs-on: [self-hosted, Linux, X64, kareerops-preview]
+    runs-on: [self-hosted, Linux, X64]
     timeout-minutes: 30
     environment: private-preview
     steps:

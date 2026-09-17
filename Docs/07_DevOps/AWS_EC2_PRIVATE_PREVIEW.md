@@ -224,13 +224,7 @@ mkdir -p ~/actions-runner
 cd ~/actions-runner
 ```
 
-When the GitHub configuration command asks for extra labels, add:
-
-```text
-kareerops-preview
-```
-
-The runner will also have its normal `self-hosted`, `Linux`, and `X64` labels. After configuration completes, install and start it as a Linux service:
+Keep GitHub’s default runner labels: `self-hosted`, `Linux`, and `X64`. After configuration completes, install and start it as a Linux service:
 
 ```bash
 cd ~/actions-runner
@@ -253,7 +247,7 @@ Do this in GitHub:
 
 The workflow copies the selected revision into `~/KareerOps` while preserving the EC2 `.env`, builds the API image, waits for SQL Server, applies EF Core migrations, starts the API, and checks `http://localhost/ready` on EC2.
 
-Watch the job log until it is green. If it waits with “Queued,” return to the Runners page and verify that the runner is online and has the `kareerops-preview` label.
+Watch the job log until it is green. If it waits with “Queued,” return to the Runners page and verify that the runner is online and shows the default `self-hosted`, `Linux`, and `X64` labels.
 
 ## 8. Verify the private preview
 
