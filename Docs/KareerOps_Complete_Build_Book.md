@@ -139,6 +139,7 @@ Complete the local Decision Studio vertical slice, then add approved integration
 - after the .NET 10 upgrade, the full solution build passed on 2026-09-17 with 0 warnings and 0 errors; 24 unit tests and 2 Docker-backed integration tests passed on `net10.0`; the local SQL migration command reported the database already up to date using `dotnet-ef 10.0.12`.
 - after readiness hardening, the solution build passed with 0 warnings and 0 errors; all 24 unit tests and 2 Docker-backed integration tests passed again on `net10.0`.
 - after the Decision Studio implementation, the solution build passed with 0 warnings and 0 errors; all 24 unit tests and 2 serial Docker-backed integration tests passed. `/app`, `/ready`, the local bootstrap endpoint, and the resume-version endpoint returned successful responses.
+- the initial GitHub Actions CI run for commit `a646e03` passed on 2026-09-17: Release build, 24 unit tests, 2 Docker-backed integration tests, Compose validation, and the API image build all completed successfully.
 
 ## Known environment constraint
 
@@ -175,6 +176,7 @@ Version 1 is complete for local use: the Decision Studio runs against SQL Server
 | Decision Studio `/app` | Redirects to `/app/index.html` and serves the editorial KareerOps Decision Studio; the local bootstrap, opportunity/evidence/resume/application surfaces use the API vertical slice |
 | Local development identity | `./scripts/run-core-api.sh` enables a Development-only Kashan Saeed identity and workspace bootstrap; Production ignores this setting and requires configured JWT bearer authentication |
 | Version 1 container package | `docker compose --profile app config --quiet` passed; the API image Dockerfile and production environment template are included. Base-image download verification is deferred because the Microsoft registry reset the network transfer twice. |
+| GitHub Actions CI | Initial `main` run passed in 2m6s: Release build, 24 unit tests, 2 Docker-backed integration tests, Compose validation, and API image build |
 | Resume template | Jake-derived `jakes-ats-v1`, MIT notice present, Unicode mapping and placeholders present |
 | Secret hygiene | `.env` is ignored by Git and `.dockerignore`; no local password was printed or committed |
 | Testcontainers dependency | `Testcontainers.MsSql 4.15.0` restores cleanly with patched `SSH.NET 2026.0.0`; the vulnerable `SSH.NET 2023.0.0` selected by the previous 3.10.0 package is gone |

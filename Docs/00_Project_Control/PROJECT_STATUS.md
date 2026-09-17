@@ -61,6 +61,7 @@ Complete the local Decision Studio vertical slice, then add approved integration
 - after the .NET 10 upgrade, the full solution build passed on 2026-09-17 with 0 warnings and 0 errors; 24 unit tests and 2 Docker-backed integration tests passed on `net10.0`; the local SQL migration command reported the database already up to date using `dotnet-ef 10.0.12`.
 - after readiness hardening, the solution build passed with 0 warnings and 0 errors; all 24 unit tests and 2 Docker-backed integration tests passed again on `net10.0`.
 - after the Decision Studio implementation, the solution build passed with 0 warnings and 0 errors; all 24 unit tests and 2 serial Docker-backed integration tests passed. `/app`, `/ready`, the local bootstrap endpoint, and the resume-version endpoint returned successful responses.
+- the initial GitHub Actions CI run for commit `a646e03` passed on 2026-09-17: Release build, 24 unit tests, 2 Docker-backed integration tests, Compose validation, and the API image build all completed successfully.
 
 ## Known environment constraint
 

@@ -21,6 +21,7 @@
 | Decision Studio `/app` | Redirects to `/app/index.html` and serves the editorial KareerOps Decision Studio; the local bootstrap, opportunity/evidence/resume/application surfaces use the API vertical slice |
 | Local development identity | `./scripts/run-core-api.sh` enables a Development-only Kashan Saeed identity and workspace bootstrap; Production ignores this setting and requires configured JWT bearer authentication |
 | Version 1 container package | `docker compose --profile app config --quiet` passed; the API image Dockerfile and production environment template are included. Base-image download verification is deferred because the Microsoft registry reset the network transfer twice. |
+| GitHub Actions CI | Initial `main` run passed in 2m6s: Release build, 24 unit tests, 2 Docker-backed integration tests, Compose validation, and API image build |
 | Resume template | Jake-derived `jakes-ats-v1`, MIT notice present, Unicode mapping and placeholders present |
 | Secret hygiene | `.env` is ignored by Git and `.dockerignore`; no local password was printed or committed |
 | Testcontainers dependency | `Testcontainers.MsSql 4.15.0` restores cleanly with patched `SSH.NET 2026.0.0`; the vulnerable `SSH.NET 2023.0.0` selected by the previous 3.10.0 package is gone |
