@@ -170,7 +170,44 @@ This private preview intentionally uses the local Kashan Saeed development ident
 
 The named Docker volume keeps the database when containers stop or are recreated. It is deleted only by an explicit `docker compose down -v` or Docker volume deletion.
 
-## 5. Add the EC2 server as the GitHub deployment runner
+## 5. Pull and run SQL Server 2025 through Docker
+
+Do **not** install SQL Server with `apt` on Ubuntu. KareerOps runs the SQL Server 2025 Linux image through Docker Compose. Docker downloads the image once, starts SQL Server as the `sqlserver` container, and stores database files in the persistent `kareerops-sqlserver-data` Docker volume.
+
+Pull the exact SQL Server image now on EC2 so a registry problem appears before the first deployment:
+
+```bash
+docker pull mcr.microsoft.com/mssql/server:2025-latest
+docker image ls mcr.microsoft.com/mssql/server
+```
+
+The first GitHub deployment runs the equivalent of this application sequence automatically:
+
+```bash
+cd ~/KareerOps
+docker compose --profile app up -d --build
+```
+
+That command:
+
+1. starts `sqlserver` using the password in `~/KareerOps/.env`;
+2. creates or reuses the named `kareerops-sqlserver-data` volume;
+3. waits until SQL Server passes its health check;
+4. runs EF Core database migrations in the `migrate` container;
+5. starts the API after migration succeeds.
+
+After the first deployment, verify SQL Server directly on EC2:
+
+```bash
+cd ~/KareerOps
+docker compose --profile app ps
+docker compose --profile app exec sqlserver /bin/bash -c \
+  '/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -d KareerOps -Q "SELECT DB_NAME() AS CurrentDatabase;"'
+```
+
+The last command should return `KareerOps`. If image pulling, startup, health checks, or this query fails, create a dated error record and use [Deployment_Troubleshooting.md](Deployment_Troubleshooting.md).
+
+## 6. Add the EC2 server as the GitHub deployment runner
 
 Do this in the browser:
 
@@ -204,7 +241,7 @@ sudo ./svc.sh status
 
 Return to **Settings** → **Actions** → **Runners** and confirm that the runner is **Idle**. GitHub’s runner setup screen provides a registration token that expires after one hour, and the runner must be active before it can accept jobs. [GitHub’s self-hosted runner instructions](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/add-runners)
 
-## 6. Deploy Version 1
+## 7. Deploy Version 1
 
 Do this in GitHub:
 
@@ -218,7 +255,7 @@ The workflow copies the selected revision into `~/KareerOps` while preserving th
 
 Watch the job log until it is green. If it waits with “Queued,” return to the Runners page and verify that the runner is online and has the `kareerops-preview` label.
 
-## 7. Verify the private preview
+## 8. Verify the private preview
 
 On EC2, run:
 
@@ -248,7 +285,7 @@ Replace `PUBLIC_IPV4` with the instance’s address. If it does not load, first 
 
 If any step fails, record it immediately in [DEPLOYMENT_ERROR_LOG.md](../00_Project_Control/Errors/DEPLOYMENT_ERROR_LOG.md) and use [Deployment_Troubleshooting.md](Deployment_Troubleshooting.md). Every actual deployment failure requires its own dated error record before its fix is considered complete.
 
-## 8. Daily commands
+## 9. Daily commands
 
 SSH into EC2 first, then use these commands:
 
@@ -267,7 +304,7 @@ docker compose --profile app down
 docker compose --profile app down -v
 ```
 
-## 9. Control AWS credit spend
+## 10. Control AWS credit spend
 
 When you are not using the private preview, select the instance in EC2 and choose **Instance state** → **Stop instance**. This stops compute charges, but EBS storage and other allocated resources can still incur charges. Restart it when you are ready; its normal public IPv4 address may change after a stop/start.
 
@@ -275,7 +312,7 @@ Do not terminate the instance until you have exported anything you need and deci
 
 This guide intentionally does not create an Elastic IP, load balancer, NAT gateway, RDS instance, Kubernetes cluster, or domain DNS records. Each can add cost and is unnecessary for a private first deployment.
 
-## 10. Before a public launch
+## 11. Before a public launch
 
 Complete these changes before anyone outside your private test group uses KareerOps:
 
