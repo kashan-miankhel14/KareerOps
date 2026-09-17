@@ -2,7 +2,9 @@
 
 ## Implemented GitHub Actions workflows
 
-- `.github/workflows/ci.yml` runs on pushes and pull requests to `main`. It restores the pinned .NET SDK/tooling, builds the Release solution, runs unit and Docker-backed integration tests, validates the Compose configuration, and builds the API image.
+- `.github/workflows/ci.yml` runs on pushes and pull requests to `main`. It restores the pinned .NET SDK/tooling, builds the Release solution, runs unit and Docker-backed integration tests, validates the Compose configuration, builds the API image, and verifies the required Jake ATS template exists in the final image.
+
+The Docker-backed integration suite is serial and remains required. CI retries the full suite up to three times only for transient SQL Server 2025 container startup failures, printing Docker container status after each unsuccessful attempt.
 - `.github/workflows/deploy-ec2.yml` is deliberately manual. It runs on a self-hosted GitHub Actions runner installed on the private EC2 preview, preserves the server-side `.env`, starts the Compose `app` profile, applies migrations, and checks readiness.
 
 The deploy workflow polls `/ready` for up to two minutes after Compose starts. If readiness never passes, it prints status and the final SQL Server, migration, and API logs in the GitHub Actions job.

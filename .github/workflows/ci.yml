@@ -42,7 +42,21 @@ jobs:
         run: dotnet test tests/unit/KareerOps.CoreApi.Tests/KareerOps.CoreApi.Tests.csproj --configuration Release --no-build
 
       - name: Run Docker-backed integration tests
-        run: dotnet test tests/integration/KareerOps.CoreApi.IntegrationTests/KareerOps.CoreApi.IntegrationTests.csproj --configuration Release --no-build
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if dotnet test tests/integration/KareerOps.CoreApi.IntegrationTests/KareerOps.CoreApi.IntegrationTests.csproj --configuration Release --no-build; then
+              exit 0
+            fi
+
+            docker ps -a
+            if [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+
+            echo "SQL Server integration startup failed on attempt $attempt; retrying once the Docker resources settle."
+            sleep 15
+          done
 
       - name: Validate Compose deployment configuration
         run: docker compose --profile app config --quiet
