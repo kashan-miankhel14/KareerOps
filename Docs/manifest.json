@@ -1,7 +1,7 @@
 {
   "project": "KareerOps",
   "purpose": "Production-oriented tenant-first SaaS engineering documentation pack",
-  "file_count": 135,
+  "file_count": 136,
   "folders": [
     ".",
     "00_Project_Control",

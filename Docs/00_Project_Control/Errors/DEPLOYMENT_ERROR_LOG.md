@@ -21,10 +21,11 @@ Passwords, runner registration tokens, `.pem` contents, AWS account identifiers,
 | 2026-09-17 | Workflow design | Prevented | — | Replaced a GitHub-hosted SSH/SCP deployment approach with a self-hosted EC2 runner before any EC2 deployment. This preserves an IP-restricted SSH rule and keeps the EC2 key out of GitHub. |
 | 2026-09-17 | GitHub CI | Passed | — | Run `35216825622` passed Release build, 24 unit tests, 2 Docker-backed integration tests, Compose validation, and API image build. |
 | 2026-09-17 | First deployment dispatch | Corrected | [Record](2026-09-17-ec2-runner-label-mismatch.md) | Run `35220621489` remained queued because it required an unconfigured custom runner label. The workflow now uses the online runner's default labels. |
+| 2026-09-17 | First private deployment | Investigating | [Record](2026-09-17-api-readiness-first-connection-reset.md) | Run `35221054871` built images, started SQL Server and API, and completed migrations, then its first readiness connection reset. The workflow now polls readiness explicitly. |
 | Pending | EC2 launch | Not started | — | Record the instance launch result here when Kashan creates the instance. |
 | Pending | Docker installation | Not started | — | Record a failure here only if the documented Docker commands fail. |
 | Pending | Runner registration | Not started | — | Record the GitHub runner status and any configuration failure. |
-| In progress | First private deployment | Pending | — | Record the replacement deployment run URL, migration result, health result, and browser result. |
+| In progress | Replacement private deployment | Pending | — | Record the replacement deployment run URL, migration result, health result, and browser result. |
 
 ## Where to diagnose first
 
