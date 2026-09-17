@@ -50,3 +50,4 @@ For AWS deployment work, use [DEPLOYMENT_ERROR_LOG.md](DEPLOYMENT_ERROR_LOG.md) 
 | 2026-09-17 | Resolved | Initial Git commit had no author identity | [Record](2026-09-17-git-author-identity-missing.md) |
 | 2026-09-17 | Resolved | EC2 deployment runner label did not match the workflow | [Record](2026-09-17-ec2-runner-label-mismatch.md) |
 | 2026-09-17 | Investigating | API readiness check reset its first connection on EC2 | [Record](2026-09-17-api-readiness-first-connection-reset.md) |
+| 2026-09-17 | Investigating | API deployment image omitted the Jake ATS resume template | [Record](2026-09-17-api-image-missing-resume-template.md) |

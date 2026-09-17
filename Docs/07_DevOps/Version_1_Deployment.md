@@ -2,7 +2,7 @@
 
 ## What Version 1 ships
 
-The API image serves the KareerOps Decision Studio at `/app`, the tenant-scoped API, the SQL Server schema, and the local resume workflow boundary. SQL Server 2025 is run as the `sqlserver` Docker container; it is not installed directly on the Ubuntu host. The Docker Compose `app` profile waits for SQL Server, runs the pinned EF Core migration container, then starts the API. It preserves database data in the named `kareerops-sqlserver-data` volume.
+The API image serves the KareerOps Decision Studio at `/app`, the tenant-scoped API, the SQL Server schema, the published Jake ATS resume template, and the local resume workflow boundary. SQL Server 2025 is run as the `sqlserver` Docker container; it is not installed directly on the Ubuntu host. The Docker Compose `app` profile waits for SQL Server, runs the pinned EF Core migration container, then starts the API. It preserves database data in the named `kareerops-sqlserver-data` volume.
 
 ## Run locally as a production-like container
 
