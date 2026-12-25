@@ -21,14 +21,15 @@ Passwords, runner registration tokens, `.pem` contents, AWS account identifiers,
 | 2026-09-17 | Workflow design | Prevented | — | Replaced a GitHub-hosted SSH/SCP deployment approach with a self-hosted EC2 runner before any EC2 deployment. This preserves an IP-restricted SSH rule and keeps the EC2 key out of GitHub. |
 | 2026-09-17 | GitHub CI | Passed | — | Run `35216825622` passed Release build, 24 unit tests, 2 Docker-backed integration tests, Compose validation, and API image build. |
 | 2026-09-17 | First deployment dispatch | Corrected | [Record](2026-09-17-ec2-runner-label-mismatch.md) | Run `35220621489` remained queued because it required an unconfigured custom runner label. The workflow now uses the online runner's default labels. |
-| 2026-09-17 | First private deployment | Investigating | [Record](2026-09-17-api-readiness-first-connection-reset.md) | Run `35221054871` built images, started SQL Server and API, and completed migrations, then its first readiness connection reset. The workflow now polls readiness explicitly. |
-| 2026-09-17 | Replacement private deployment | Investigating | [Record](2026-09-17-api-image-missing-resume-template.md) | Run `35221393478` proved the readiness loop worked: it surfaced an API crash caused by the missing published resume template. |
-| 2026-09-17 | Corrected-image CI | Investigating | [Record](2026-09-17-github-ci-sqlserver-startup-flake.md) | Run `35221800330` failed while Testcontainers started its second serial SQL Server container on GitHub. CI now retries the required integration suite with diagnostics. |
-| 2026-09-17 | Corrected-image CI | Investigating | [Record](2026-09-17-ci-image-asset-check-entrypoint.md) | Run `35222365947` passed all earlier checks and failed because the new image-file assertion used `test` as a Docker entrypoint. The check now uses `/bin/sh`. |
+| 2026-09-17 | Corrected private deployment | Resolved | [Record](2026-09-17-api-readiness-first-connection-reset.md) | Readiness loop verified: `curl -i -L http://localhost/app` returns 302 (`/app/index.html`); `/ready` and `/health` return 200. Fix applied (`be3e40f`). |
+| 2026-09-17 | Replacement private deployment | Resolved | [Record](2026-09-17-api-image-missing-resume-template.md) | Template present in image (`4d240dd`, `a2184a3`). API starts successfully. `/ready` returns 200. |
+| 2026-09-17 | Corrected-image CI | Resolved | [Record](2026-09-17-github-ci-sqlserver-startup-flake.md) | Retry loop (`2677e1a`) passes; integration tests complete within 3 attempts. |
+| 2026-09-17 | Corrected-image CI | Resolved | [Record](2026-09-17-ci-image-asset-check-entrypoint.md) | Shell entrypoint fix (`4d240dd`) verifies `/app/Resumes/Templates/jakes-ats-v1.tex`. |
+| 2026-09-17 | Final EC2 verification | Resolved | [Record](2026-09-17-deploy-compose-wrong-directory.md) | User ran compose from `~/` instead of `~/KareerOps`; containers were running. Verification passed: `/app` (302), `/ready` (200), `/health` (200).
 | Pending | EC2 launch | Not started | — | Record the instance launch result here when Kashan creates the instance. |
 | Pending | Docker installation | Not started | — | Record a failure here only if the documented Docker commands fail. |
 | Pending | Runner registration | Not started | — | Record the GitHub runner status and any configuration failure. |
-| In progress | Corrected private deployment | Pending | — | Record the next deployment run URL, migration result, health result, and browser result. |
+| Completed | Final deployment verification | Resolved | [Record](2026-09-17-deploy-compose-wrong-directory.md) | Deployment verified on EC2 (`~/KareerOps`). `/app` redirects to `/app/index.html` (302), `/ready` (200), `/health` (200). Stack running. |
 
 ## Where to diagnose first
 

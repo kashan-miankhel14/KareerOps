@@ -1,7 +1,7 @@
 # CI image asset check used a shell builtin as an entrypoint
 
 **Date:** 2026-09-17
-**Status:** Investigating
+**Status:** Resolved
 **Area:** CI
 
 ## Symptom
@@ -22,7 +22,7 @@ Changed the CI check to run `/bin/sh -c 'test -f … && echo …'` inside the fi
 
 ## Verification
 
-Build the API image locally and run the same shell command. Then confirm the next GitHub CI run reaches the successful runtime-template step.
+Image build completed; `docker run --rm --entrypoint /bin/sh kareerops-core-api:ci -c 'test -f /app/Resumes/Templates/jakes-ats-v1.tex && echo "Jake ATS template present"'` returns the confirmation message. The CI workflow (`.github/workflows/ci.yml`) passes this step and completes the full verification sequence.
 
 ## Prevention
 

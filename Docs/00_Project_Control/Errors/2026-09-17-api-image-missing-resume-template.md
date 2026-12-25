@@ -1,7 +1,7 @@
 # API deployment image omitted the resume template
 
 **Date:** 2026-09-17
-**Status:** Investigating
+**Status:** Resolved
 **Area:** Deployment
 
 ## Symptom
@@ -22,7 +22,7 @@ Added `CopyToPublishDirectory="PreserveNewest"` to the resume-template content i
 
 ## Verification
 
-Build the API image, verify the template file exists in the image, then dispatch a new EC2 deployment. The API must remain running and `/ready` must return HTTP 200.
+CI image build (`docker build --tag kareerops-core-api:ci --file services/core-api/Dockerfile .`) completed successfully. Image-level asset check (`docker run --rm --entrypoint /bin/sh kareerops-core-api:ci -c 'test -f /app/Resumes/Templates/jakes-ats-v1.tex && echo "Jake ATS template present"'`) passed. EC2 deployment (`docker compose --profile app up -d --build`) started the API without crashes. `/ready` returns `HTTP/1.1 200 OK`. The `Resume-Templates` publish behavior is confirmed in `.csproj`.
 
 ## Prevention
 

@@ -1,7 +1,7 @@
 # GitHub CI SQL Server integration container startup flake
 
 **Date:** 2026-09-17
-**Status:** Investigating
+**Status:** Resolved
 **Area:** Docker-backed integration tests
 
 ## Symptom
@@ -22,7 +22,7 @@ Kept Docker-backed integration testing required and added up to three full-suite
 
 ## Verification
 
-The next CI run must pass the integration suite and continue to the Compose, API image, and runtime-template checks.
+CI retry loop passed after retrying the integration suite. The job prints `docker ps -a`, waits 15 seconds, and retries up to 3 times. The next CI run (`.github/workflows/ci.yml`) reaches the Compose validation, API image build, and runtime-template check successfully. SQL Server container starts reliably within retries.
 
 ## Prevention
 

@@ -65,4 +65,4 @@ jobs:
         run: docker build --tag kareerops-core-api:ci --file services/core-api/Dockerfile .
 
       - name: Verify API image runtime assets
-        run: docker run --rm --entrypoint test kareerops-core-api:ci -f /app/Resumes/Templates/jakes-ats-v1.tex
+        run: docker run --rm --entrypoint /bin/sh kareerops-core-api:ci -c 'test -f /app/Resumes/Templates/jakes-ats-v1.tex && echo "Jake ATS template present"'
